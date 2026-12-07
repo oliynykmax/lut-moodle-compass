@@ -102,18 +102,7 @@
     }
   }
   if (mode === 'dashboard') {
-    const deadline=main.querySelector('.block_timeline, section[data-block="timeline"]');
-    const calendar=main.querySelector('.block_calendar_month, section[data-block="calendar_month"]');
     const directory=main.querySelector('#block-region-center-pre .block_course_list, .block_course_list');
-    const secondary=directory?.closest('.blocks-center-pre-wrapper');
-    const mainBlocks=deadline?.closest('#block-region-content');
-    let agendaShell=mainBlocks;
-    while(agendaShell?.parentElement && agendaShell.parentElement!==main) agendaShell=agendaShell.parentElement;
-    if (secondary?.parentElement===main && agendaShell?.parentElement===main &&
-        !agendaShell.contains(secondary) && secondary.querySelectorAll('.block').length===1) {
-      agendaShell.after(secondary);
-      agendaShell.classList.add('lutw-agenda-shell');
-    }
     const list=directory?.querySelector('ul.unlist, ul');
     if(list) {
       const rows=[...list.children].filter(row=>
@@ -143,13 +132,7 @@
         list.after(empty);
       }
     }
-    if(deadline && calendar && deadline!==calendar && deadline.parentElement===calendar.parentElement) {
-      deadline.parentElement.classList.add('lutw-agenda');
-      deadline.classList.add('lutw-agenda-timeline');
-      calendar.classList.add('lutw-agenda-calendar');
-      // Keep reading/tab order aligned with the visual order.
-      if (calendar.compareDocumentPosition(deadline) & Node.DOCUMENT_POSITION_FOLLOWING) calendar.before(deadline);
-    }
+
   }
   if (mode === 'courses') {
     decorateCourses();

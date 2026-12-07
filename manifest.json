@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "LUT Moodle Compass",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "A cleaner Home, Dashboard and My courses for LUT Moodle.",
   "permissions": [
     "storage"
@@ -16,12 +16,25 @@
         "https://moodle.lut.fi/auth/*"
       ],
       "js": [
-        "workspace.js"
+        "first-layout.js"
       ],
+      "run_at": "document_start",
       "css": [
         "workspace.css"
+      ]
+    },
+    {
+      "matches": [
+        "https://moodle.lut.fi/*"
       ],
-      "run_at": "document_idle"
+      "exclude_matches": [
+        "https://moodle.lut.fi/login/*",
+        "https://moodle.lut.fi/auth/*"
+      ],
+      "js": [
+        "workspace.js"
+      ],
+      "run_at": "document_end"
     }
   ]
 }
