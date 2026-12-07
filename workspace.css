@@ -61,3 +61,11 @@ html[data-lutw=courses] #region-main .dashboard-card .card-footer {background:tr
 html[data-lutw] body #page.drawers .main-inner {max-width:1280px}
 html[data-lutw=dashboard] #region-main {container-type:inline-size}
 @container(max-width:820px) {html[data-lutw=dashboard] .lutw-agenda {grid-template-columns:minmax(0,1fr)}}
+
+html[data-lutw=dashboard] .lutw-agenda-shell {margin-bottom:16px}
+html[data-lutw=dashboard] .lutw-agenda > span[id^="sb-"] {position:absolute;width:0;height:0}
+html[data-lutw=dashboard] .lutw-directory {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:0 20px;margin:0;padding:0;list-style:none}
+html[data-lutw=dashboard] .lutw-directory > li {min-width:0;padding:7px 0;border-bottom:1px solid var(--lutw-rule);overflow-wrap:anywhere}
+html[data-lutw=dashboard] .lutw-directory-filter {max-width:24rem;margin:0 0 10px}
+html[data-lutw=dashboard] .lutw-directory .lutw-filtered-out {display:none!important}
+html[data-lutw=dashboard] .lutw-directory-empty {margin:8px 0;color:var(--lutw-muted)}

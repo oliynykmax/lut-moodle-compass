@@ -3,7 +3,7 @@
 A Chrome and Chromium extension that tidies up Home, Dashboard, and My courses on [LUT Moodle](https://moodle.lut.fi/). It keeps the Moodle theme and native controls.
 
 - **Home:** moves the native course search above the catalog.
-- **Dashboard:** places Timeline and Calendar side by side when both are in the main area and there's enough room.
+- **Dashboard:** puts the agenda above the course directory so deadlines are visible first. Filter the directory by course title or code.
 - **My courses:** compact course cards and pins stored in your browser.
 
 ## Install

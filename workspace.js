@@ -104,6 +104,45 @@
   if (mode === 'dashboard') {
     const deadline=main.querySelector('.block_timeline, section[data-block="timeline"]');
     const calendar=main.querySelector('.block_calendar_month, section[data-block="calendar_month"]');
+    const directory=main.querySelector('#block-region-center-pre .block_course_list, .block_course_list');
+    const secondary=directory?.closest('.blocks-center-pre-wrapper');
+    const mainBlocks=deadline?.closest('#block-region-content');
+    let agendaShell=mainBlocks;
+    while(agendaShell?.parentElement && agendaShell.parentElement!==main) agendaShell=agendaShell.parentElement;
+    if (secondary?.parentElement===main && agendaShell?.parentElement===main &&
+        !agendaShell.contains(secondary) && secondary.querySelectorAll('.block').length===1) {
+      agendaShell.after(secondary);
+      agendaShell.classList.add('lutw-agenda-shell');
+    }
+    const list=directory?.querySelector('ul.unlist, ul');
+    if(list) {
+      const rows=[...list.children].filter(row=>
+        [...row.querySelectorAll('a[href]')].some(a=>courseURL(a.href)));
+      if(rows.length>=4) {
+        list.classList.add('lutw-directory');
+        const search=e('input','form-control lutw-directory-filter');
+        search.type='search';
+        search.placeholder=t('Filter courses','Suodata kursseja');
+        search.setAttribute('aria-label',search.placeholder);
+        const empty=e('p','lutw-directory-empty',t('No matching courses','Ei vastaavia kursseja'));
+        empty.setAttribute('role','status');
+        empty.hidden=true;
+        const index=rows.map(node=>({node,label:clean(node.textContent).toLocaleLowerCase()}));
+        function filter() {
+          const words=clean(search.value).toLocaleLowerCase().split(' ').filter(Boolean);
+          let found=false;
+          for(const row of index) {
+            const match=words.every(word=>row.label.includes(word));
+            row.node.classList.toggle('lutw-filtered-out',!match);
+            found ||= match;
+          }
+          empty.hidden=found;
+        }
+        search.addEventListener('input',filter);
+        list.before(search);
+        list.after(empty);
+      }
+    }
     if(deadline && calendar && deadline!==calendar && deadline.parentElement===calendar.parentElement) {
       deadline.parentElement.classList.add('lutw-agenda');
       deadline.classList.add('lutw-agenda-timeline');
